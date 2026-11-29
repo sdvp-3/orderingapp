@@ -1,0 +1,190 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto 0 auto;
+    width: 400px;
+    min-height: 650px;
+    border: 8px solid rgb(28, 26, 26);
+    border-radius: 20px;
+}
+
+.header-top {
+    display: flex;
+    padding: 10px;
+    flex-direction: column;
+    justify-content: center;
+    background-image: url(images/burger2.webp);
+    background-size: cover;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12px;
+    height: 70px;
+    color: #ffff;
+}
+
+p {
+    margin: 0;
+
+}
+
+.order-items {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 1px solid rgb(186, 165, 165);
+    padding: 10px;
+
+}
+
+.emoji {
+    font-size: 50px;
+}
+
+.description {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.add-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    margin-left: auto;
+    border: none;
+    margin-top: auto;
+    margin-bottom: auto;
+    background-color: #ddcaca;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.span {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.section-continer-below {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5px 20px 20px 20px;
+    max-height: 300px;
+    overflow-y: scroll;
+
+
+
+}
+
+h3 {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.item-prices {
+
+    display: flex;
+    margin-bottom: 6px;
+
+}
+
+.item-prices>.item-price {
+    margin-left: auto;
+
+
+}
+
+
+
+
+.remove {
+    margin-left: 10px;
+    color: red;
+    cursor: pointer;
+}
+
+.total-price {
+    display: flex;
+    border-top: 1px solid black;
+    padding-top: 6px;
+    padding-bottom: 6px;
+
+}
+
+.total {
+    margin-left: auto;
+}
+
+.complate-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    height: 30px;
+    width: 100%;
+    background-color: rgb(58, 192, 58);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+form {
+    position: relative;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: white;
+    box-shadow: 0px 0px 50px 10px rgb(147, 134, 134);
+    border-radius: 20px;
+    width: 250px;
+    height: 300px;
+    row-gap: 10px;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif
+}
+
+.close {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    top: 10px;
+    right: 10px;
+    font-weight: bold;
+    background-color: rgb(223, 217, 217);
+    cursor: pointer;
+
+}
+
+input {
+    padding: 10px;
+    width: 100%;
+}
+
+.pay-btn {
+    width: 100%;
+    height: 40px;
+    background-color: rgb(40, 192, 40);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+
+}
+
+form[hidden] {
+    display: none;
+}

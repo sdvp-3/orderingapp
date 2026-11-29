@@ -1,0 +1,45 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header-top">
+        <p>Jimmy's Dinner</p>
+        <p>The best Burgers and Pizzas in town</p>
+      </header>
+
+      <div class="section-con" id="section-container"></div>
+
+      <div class="section-continer-below" id="output-continer"></div>
+
+      <form id="payment-form" hidden>
+        <h3 class="h3-title">Enter Card Detailes</h3>
+
+        <input
+          type="text"
+          name="fullName"
+          placeholder="Enter your name"
+          required
+        />
+        <input
+          type="number"
+          number="cardNumber"
+          placeholder="Enter your bank account"
+          required
+        />
+        <input
+          type="number"
+          password="cardCvv"
+          placeholder="Enter CVV"
+          required
+        />
+
+        <button class="pay-btn">Pay</button>
+        <button class="close" id="close-btn">X</button>
+      </form>
+    </main>
+
+    <script src="index.js" type="module"></script>
+  </body>
+</html>
