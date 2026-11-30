@@ -14,7 +14,7 @@ formItem.addEventListener("submit", function (e) {
 
   outPutContainer.innerHTML = `
   <div class="message">
-    <p>Congratulations  <strong id="customer-name"> </strong>! Your order successfully accepted.</p>
+    <p>Congratulations  <strong id="customer-name"> </strong> Your order successfully accepted.</p>
   </div>
 `;
 
