@@ -1,4 +1,4 @@
-import { menuArray } from "/data.js";
+import { menuArray } from "./data.js";
 
 const orderArray = [];
 const itemsContainer = document.getElementById("section-container");
