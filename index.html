@@ -25,7 +25,9 @@
         />
         <input
           type="number"
-          number="cardNumber"
+          inputmode="numeric"
+          pattern="[0-9]{16}"
+          maxlength="16"
           id="card-number"
           placeholder="Enter your bank account"
           required
@@ -35,6 +37,9 @@
           password="cardCvv"
           id="card-cvv"
           placeholder="Enter CVV"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]+"
           required
         />
 

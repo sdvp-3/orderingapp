@@ -84,7 +84,7 @@ function orderItemsHtml() {
     <div class="order-lines">
       ${orderLine}
       <div class="total-price">
-      <strong>Total:</strong>
+      <strong>Total Price:</strong>
       <strong class="total">$${total}</strong>
       </div>
     </div>

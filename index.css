@@ -7,6 +7,8 @@
 body {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(closest-side, #4f585c, #0c132f, #093979);
+    backdrop-filter: blur(100px);
 }
 
 .container {
@@ -17,7 +19,9 @@ body {
     max-height: 800px;
     border: 8px solid rgb(28, 26, 26);
     border-radius: 20px;
-    background-color:#f8faf8;
+    background-color: #74847453;
+    backdrop-filter: blur(20px);
+    color: #f1f5f9;
 }
 
 .header-top {
@@ -31,7 +35,7 @@ body {
     min-height: 180px;
     color: #2dc01c;
     font-weight: bold;
-    text-shadow:  0 2px 8px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 p {
@@ -92,8 +96,9 @@ h3 {
 
 .remove {
     margin-left: 10px;
-    color: red;
+    color: rgb(229, 11, 11);
     cursor: pointer;
+    font-weight: bold;
 }
 
 .total-price {
@@ -125,8 +130,13 @@ form {
     transform: translate(-50%, -50%);
     z-index: 1;
     flex-direction: column;
-    background-color: rgb(111, 113, 105);
-    box-shadow: 0px 0px 50px 10px rgba(1, 1, 1, 0.447);
+    background:
+        radial-gradient(ellipse at top, #331111, transparent),
+        radial-gradient(ellipse at bottom, #030402, transparent);
+    box-shadow: 0px 0px 50px 10px rgba(136, 123, 123, 0.818);
+    background-color: rgba(20, 24, 28, 0.9);
+backdrop-filter: blur(8px);
+    color: white;
     border-radius: 20px;
     width: 250px;
     height: 300px;
