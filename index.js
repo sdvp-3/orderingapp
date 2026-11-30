@@ -5,40 +5,35 @@ const itemsContainer = document.getElementById("section-container");
 const outPutContainer = document.getElementById("output-continer");
 const formItem = document.getElementById("payment-form");
 const closeBtn = document.getElementById("close-btn");
-const payBtn = document.getElementById("pay-btn")
-const inputName = document.getElementById("card-name")
-const inputCardNum=document.getElementById("card-number")
-const inputCvv = document.getElementById("card-cvv")
-formItem.addEventListener('submit', function(e){
+
+formItem.addEventListener("submit", function (e) {
   e.preventDefault();
-  const name = inputName.value
+
+  const loginForm = new FormData(formItem);
+  const name = loginForm.get("fullName");
+
   outPutContainer.innerHTML = `
   <div class="message">
-    <p>Congratulations<strong> ${name}!</strong> Your order successfully accepted.</p>
+    <p>Congratulations  <strong id="customer-name"> </strong>! Your order successfully accepted.</p>
   </div>
-`
-formItem.hidden=true;
-orderArray.length = 0
-inputCardNum.value ='';
-inputCvv.value = '';
-inputName.value ='';
+`;
 
-})
-
-
+  document.getElementById("customer-name").textContent = name;
+  formItem.hidden = true;
+  orderArray.length = 0;
+  formItem.reset();
+});
 
 function renderItems() {
   return menuArray
     .map((item) => {
       const { name, ingredients, id, price, emoji } = item;
-
       return `
     <div class="order-items" data-id="${id}">
-    
    <div class="emoji"> ${emoji} </div>
-         <div class="description">
-             <strong>${name}</strong>
-             <p>${ingredients}</p>
+  <div class="description">
+<strong>${name}</strong>
+<p>${ingredients.join(", ")}</p>
          <strong>$${price}</strong>
 </div>
 
@@ -46,36 +41,30 @@ function renderItems() {
 <button class="add-btn" data-id="${id}">
 +
 </button>
-
-
-
     </div>
     `;
     })
     .join("");
 }
 
-
 itemsContainer.addEventListener("click", function (e) {
-  if (e.target.classList.contains("add-btn")) {
-    const id = e.target.closest(".order-items").dataset.id;
+  const addBtn = e.target.closest(".add-btn");
+  if (!addBtn) return;
 
-    const selectedItem = menuArray.find((item) => item.id === Number(id));
+  const id = Number(addBtn.dataset.id);
+  const selectedItem = menuArray.find((item) => item.id === id);
+  if (selectedItem) {
     orderArray.push(selectedItem);
-
     outPutContainer.innerHTML = orderItemsHtml();
   }
-  
 });
 
-
-
 function orderItemsHtml() {
-  if (orderArray.length === 0) {
-    outPutContainer.innerHTML = "";
-  }
+  if (orderArray.length === 0) return "";
+
   const total = orderArray.reduce((sum, item) => sum + item.price, 0);
-  const orderLine = orderArray.map(
+  const orderLine = orderArray
+    .map(
       (item, index) => `
 
 <div class="item-prices">
@@ -83,10 +72,6 @@ function orderItemsHtml() {
 <span class="remove" data-id="${index}">remove</span> 
 <strong class="item-price">$${item.price}</strong>
 </div>
-
-  
-  </div>
-
 
   `,
     )
@@ -104,7 +89,7 @@ function orderItemsHtml() {
       </div>
     </div>
 
-    <button class="complate-btn" >Complete order</button>
+    <button class="complete-btn" >Complete order</button>
   
   
   `;
@@ -112,11 +97,10 @@ function orderItemsHtml() {
 outPutContainer.addEventListener("click", function (e) {
   if (e.target.classList.contains("remove")) {
     const index = Number(e.target.dataset.id);
-
     orderArray.splice(index, 1);
     outPutContainer.innerHTML = orderItemsHtml();
   }
-  if (e.target.classList.contains("complate-btn")) {
+  if (e.target.classList.contains("complete-btn")) {
     formItem.hidden = false;
   }
 });
