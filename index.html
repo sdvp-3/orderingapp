@@ -13,30 +13,33 @@
 
       <div class="section-continer-below" id="output-continer"></div>
 
-      <form id="payment-form" hidden>
+      <form id="payment-form"  hidden>
         <h3 class="h3-title">Enter Card Detailes</h3>
 
         <input
           type="text"
           name="fullName"
+          id="card-name"
           placeholder="Enter your name"
           required
         />
         <input
           type="number"
           number="cardNumber"
+          id="card-number"
           placeholder="Enter your bank account"
           required
         />
         <input
           type="number"
           password="cardCvv"
+          id="card-cvv"
           placeholder="Enter CVV"
           required
         />
 
-        <button class="pay-btn">Pay</button>
-        <button class="close" id="close-btn">X</button>
+        <button class="pay-btn" id="pay-btn" type="submit">Pay</button>
+        <button class="close" id="close-btn" type="button">X</button>
       </form>
     </main>
 
